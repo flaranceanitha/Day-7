@@ -1,0 +1,246 @@
+1. Write a program to access a method and variable without creating object. Explain the steps
+Methods and variables can be accessed without creating an object by declaring them as static.
+Static members belong to the class itself rather than to any specific instance of the class. 
+Steps to access a static method and variable:
+declare the variable as static.
+Prepend the static keyword to the variable declaration. This makes it a class variable, shared by all instances and accessible directly through the class name.
+Declare the method as static. Prepend the static keyword to the method declaration. This makes it a class method, 
+which can be called directly on the class without needing an object instance. Access the static members.
+Use the class name followed by the dot operator (.) and then the name of the static variable or method.
+
+package basics;
+class MyClass {
+    // Static variable
+    public static int staticVariable = 10;
+
+    // Static method
+    public static void staticMethod() {
+        System.out.println("This is a static method.");
+    }
+}
+
+public class Abstraction {
+    public static void main(String[] args) {
+        // Accessing the static variable without creating an object
+        System.out.println("Static Variable: " + MyClass.staticVariable);
+
+        // Calling the static method without creating an object
+        MyClass.staticMethod();
+    }
+}
+
+Output:
+Static Variable: 10
+This is a static method.
+
+Explanation:
+In MyClass, staticVariable and staticMethod are declared with the static keyword.
+In the main method of the Main class, MyClass.staticVariable directly accesses the static variable using the class name.
+Similarly, MyClass.staticMethod() directly calls the static method using the class name.
+No new MyClass() object creation is required to interact with these static members.
+
+2. Write a program to implement abstract class and method
+
+package basics;
+// Abstract class representing a generic Shape
+abstract class Shape {
+    String color;
+
+    // Constructor for the abstract class
+    public Shape(String color) {
+        this.color = color;
+        System.out.println("Shape constructor called for color: " + this.color);
+    }
+
+    // Abstract method to calculate area (no implementation here)
+    public abstract double calculateArea();
+
+    // Concrete method
+    public void displayColor() {
+        System.out.println("This shape's color is: " + color);
+    }
+}
+
+// Concrete subclass Circle extending Shape
+class Circle extends Shape {
+    double radius;
+
+    public Circle(String color, double radius) {
+        super(color); // Call the superclass constructor
+        this.radius = radius;
+        System.out.println("Circle constructor called with radius: " + this.radius);
+    }
+
+    // Implementation of the abstract method calculateArea()
+    @Override
+    public double calculateArea() {
+        return Math.PI * radius * radius;
+    }
+}
+
+// Concrete subclass Rectangle extending Shape
+class Rectangle extends Shape {
+    double length;
+    double width;
+
+    public Rectangle(String color, double length, double width) {
+        super(color); // Call the superclass constructor
+        this.length = length;
+        this.width = width;
+        System.out.println("Rectangle constructor called with length: " + this.length + " and width: " + this.width);
+    }
+
+    // Implementation of the abstract method calculateArea()
+    @Override
+    public double calculateArea() {
+        return length * width;
+    }
+}
+
+public class Abstraction {
+    public static void main(String[] args) {
+        // Cannot instantiate an abstract class directly
+        // Shape myShape = new Shape("Generic"); // This would cause a compilation error
+
+        Circle myCircle = new Circle("Red", 5.0);
+        myCircle.displayColor();
+        System.out.println("Area of Circle: " + myCircle.calculateArea());
+
+        System.out.println("\n______Creating a Rectangle_______");
+        Rectangle myRectangle = new Rectangle("Blue", 4.0, 6.0);
+        myRectangle.displayColor();
+        System.out.println("Area of Rectangle: " + myRectangle.calculateArea());
+
+        // Polymorphism: Referencing concrete objects with the abstract type
+        System.out.println("\n__________Demonstrating Polymorphism ___________");
+        Shape shape1 = new Circle("Green", 3.0);
+        Shape shape2 = new Rectangle("Yellow", 7.0, 2.0);
+
+        System.out.println("Area of shape1 (Green Circle): " + shape1.calculateArea());
+        System.out.println("Area of shape2 (Yellow Rectangle): " + shape2.calculateArea());
+    }
+}
+
+Output:
+Shape constructor called for color: Red
+Circle constructor called with radius: 5.0
+This shape's color is: Red
+Area of Circle: 78.53981633974483
+
+______Creating a Rectangle_______
+Shape constructor called for color: Blue
+Rectangle constructor called with length: 4.0 and width: 6.0
+This shape's color is: Blue
+Area of Rectangle: 24.0
+
+__________Demonstrating Polymorphism ___________
+Shape constructor called for color: Green
+Circle constructor called with radius: 3.0
+Shape constructor called for color: Yellow
+Rectangle constructor called with length: 7.0 and width: 2.0
+Area of shape1 (Green Circle): 28.274333882308138
+Area of shape2 (Yellow Rectangle): 14.0
+
+Explanation:
+Abstract Class Shape:
+Declared using the abstract keyword.
+It has a color field and a constructor.
+It contains an abstract method calculateArea(). This method has no body and must be implemented by any concrete subclass.
+It also has a concrete method displayColor(), which can be directly used by subclasses.
+Concrete Subclasses Circle and Rectangle:
+These classes extend the Shape abstract class.
+They are concrete because they provide a complete implementation for all inherited abstract methods (in this case, calculateArea()).
+The @Override annotation is used to indicate that the method is overriding a method from its superclass, improving code readability and helping catch potential errors.
+They also have their own specific fields (radius for Circle, length and width for Rectangle) and constructors. The super(color) call in their constructors invokes the constructor of the Shape class.
+AbstractionDemo Class (Main Method):
+Demonstrates that you cannot create an instance of an abstract class directly (e.g., new Shape("Generic") would be a compilation error).
+Instances of the concrete subclasses (Circle and Rectangle) are created.
+The implemented calculateArea() methods are called, demonstrating polymorphism (where shape1.calculateArea() and shape2.calculateArea() call different implementations based on the actual object type).
+3. What is Multiple Inheritance? Explain with examples
+Multiple Inheritance is a feature in object-oriented programming where a class can inherit properties and behaviors from more than one parent class. In other words, a single class can have multiple direct superclasses.
+Multiple Inheritance in Java
+Java does not support multiple inheritance using classes directly to avoid the "diamond problem" and other complexities that can arise when a class inherits conflicting methods or fields from multiple parent classes. However, Java achieves a form of multiple inheritance through the use of interfaces.
+
+package basics;
+
+//Interface 1: Callable
+interface Callable {
+ void makeCall(String phoneNumber);
+ void receiveCall();
+}
+
+//Interface 2: Connectable
+interface Connectable {
+ void connectToWifi(String ssid);
+ void disconnectWifi();
+}
+
+//Class implementing multiple interfaces
+class SmartPhone implements Callable, Connectable {
+ private String model;
+
+ public SmartPhone(String model) {
+     this.model = model;
+ }
+
+ @Override
+ public void makeCall(String phoneNumber) {
+     System.out.println(model + " is making a call to: " + phoneNumber);
+ }
+
+ @Override
+ public void receiveCall() {
+     System.out.println(model + " is receiving a call.");
+ }
+
+ @Override
+ public void connectToWifi(String ssid) {
+     System.out.println(model + " is connecting to Wi-Fi: " + ssid);
+ }
+
+ @Override
+ public void disconnectWifi() {
+     System.out.println(model + " is disconnecting from Wi-Fi.");
+ }
+
+ public void displayInfo() {
+     System.out.println("This is a " + model + " SmartPhone.");
+ }
+}
+
+public class Multipleinheritance{
+ public static void main(String[] args) {
+     SmartPhone myPhone = new SmartPhone("iPhone 15 Pro");
+     myPhone.displayInfo();
+     myPhone.makeCall("123-456-7890");
+     myPhone.receiveCall();
+     myPhone.connectToWifi("HomeNetwork");
+     myPhone.disconnectWifi();
+ }
+Output:
+This is a iPhone 15 Pro SmartPhone.
+iPhone 15 Pro is making a call to: 123-456-7890
+iPhone 15 Pro is receiving a call.
+iPhone 15 Pro is connecting to Wi-Fi: HomeNetwork
+iPhone 15 Pro is disconnecting from Wi-Fi.
+Explanation:
+Callable and Connectable are interfaces that define abstract methods.
+The SmartPhone class implements both Callable and Connectable interfaces.
+By implementing these interfaces, the SmartPhone class is obligated to provide concrete implementations for all the abstract methods declared in both Callable and Connectable.
+This allows a single SmartPhone class to inherit the "contracts" (method signatures) from multiple sources, effectively achieving multiple inheritance of behavior.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
